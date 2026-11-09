@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel Variable", "Cinzel", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #0b0c0f;
+  --color-ink-900: #111317;
+  --color-ink-850: #16191e;
+  --color-ink-800: #1c1f25;
+  --color-ink-700: #262a32;
+  --color-ink-600: #333843;
+  --color-ink-500: #4a505d;
+  --color-ink-400: #6c7280;
+  --color-ink-300: #9ba1ac;
+  --color-ink-200: #c9cdd4;
+  --color-ink-100: #ebe7df;
+
+  --color-gold-200: #f6e2b0;
+  --color-gold-300: #f0cf85;
+  --color-gold-400: #e5b95d;
+  --color-gold-500: #d9a441;
+  --color-gold-600: #b5852b;
+  --color-gold-700: #7a5819;
+
+  --color-sea-950: #08131c;
+  --color-sea-900: #0c1c28;
+  --color-sea-800: #12293a;
+
+  --animate-pulse-ring: pulse-ring 1.4s ease-in-out infinite;
+  --animate-dice: dice-roll 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-pop: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes pulse-ring {
+    0%, 100% { stroke-opacity: 1; }
+    50% { stroke-opacity: 0.35; }
+  }
+  @keyframes dice-roll {
+    0% { transform: rotate(-200deg) scale(0.4); opacity: 0; }
+    60% { transform: rotate(15deg) scale(1.1); opacity: 1; }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  @keyframes fade-up {
+    from { transform: translateY(8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgb(217 164 65 / 0.07), transparent 55%),
+      radial-gradient(ellipse at 100% 110%, rgb(61 123 224 / 0.06), transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-gold-500/40;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+  input[type="range"] {
+    accent-color: var(--color-gold-500);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-white/[0.06] bg-ink-850/85 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-sm;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%);
+  }
+  .panel-title {
+    @apply font-display text-xs font-semibold tracking-[0.18em] text-gold-400 uppercase;
+  }
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-gold-600/40 to-transparent;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

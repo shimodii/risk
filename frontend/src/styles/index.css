@@ -74,6 +74,15 @@
   input[type="range"] {
     accent-color: var(--color-gold-500);
   }
+  /* Browsers outline the bounding box of focused SVG shapes; outline the
+     territory itself instead, and only for keyboard focus. */
+  [data-territory]:focus {
+    outline: none;
+  }
+  [data-territory]:focus-visible {
+    stroke: var(--color-gold-200);
+    stroke-width: 3;
+  }
 }
 
 @layer components {

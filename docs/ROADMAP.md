@@ -1,6 +1,6 @@
 # Roadmap
 
-Status of the phases defined in the README. ✅ = implemented **and** covered by tests or verified on the
+Status of the phases defined in the specification (`docs/SPECIFICATION.md`). ✅ = implemented **and** covered by tests or verified on the
 running Docker stack.
 
 ## Phase 1 — Foundation ✅

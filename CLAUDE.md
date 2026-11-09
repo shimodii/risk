@@ -1,6 +1,6 @@
 # CLAUDE.md — Territory Conquest
 
-Persistent instructions for AI agents working in this repository. `README.md` is
+Persistent instructions for AI agents working in this repository. `docs/SPECIFICATION.md` is
 the product specification; `docs/` describes what is actually implemented.
 
 ## Layout
